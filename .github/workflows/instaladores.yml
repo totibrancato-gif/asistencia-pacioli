@@ -1,0 +1,42 @@
+# Genera los instaladores de Windows y Mac en máquinas de GitHub.
+# Se lanza a mano desde la pestaña Actions del repositorio; también al crear una etiqueta v*.
+name: Instaladores
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  instalador:
+    name: ${{ matrix.nombre }}
+    runs-on: ${{ matrix.sistema }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - nombre: Windows
+            sistema: windows-latest
+            comando: instalador:win
+            archivo: release/*.exe
+          - nombre: Mac
+            sistema: macos-latest
+            comando: instalador:mac
+            archivo: release/*.dmg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm run ${{ matrix.comando }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Instalador-${{ matrix.nombre }}
+          path: ${{ matrix.archivo }}
+          if-no-files-found: error

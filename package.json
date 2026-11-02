@@ -1,0 +1,65 @@
+{
+  "name": "asistencia-pacioli",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Demo del sistema de asistencia del Instituto Luca Pacioli",
+  "author": "Instituto Luca Pacioli",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "app": "npm run build && electron .",
+    "instalador:win": "npm run build && electron-builder --win --publish never",
+    "instalador:mac": "npm run build && electron-builder --mac --publish never"
+  },
+  "devDependencies": {
+    "@fontsource-variable/figtree": "^5.3.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.2.1",
+    "electron": "^45.2.1",
+    "electron-builder": "^26.18.0",
+    "lucide-react": "^1.66.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.5",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.5"
+  },
+  "build": {
+    "appId": "ar.edu.lucapacioli.asistencia.demo",
+    "productName": "Asistencia Luca Pacioli",
+    "copyright": "Versión de demostración",
+    "icon": "build/icon.png",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "electron/**",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Asistencia-Luca-Pacioli-Windows-${version}.${ext}"
+    },
+    "mac": {
+      "target": {
+        "target": "dmg",
+        "arch": "universal"
+      },
+      "category": "public.app-category.education"
+    },
+    "dmg": {
+      "artifactName": "Asistencia-Luca-Pacioli-Mac-${version}.${ext}"
+    }
+  }
+}
