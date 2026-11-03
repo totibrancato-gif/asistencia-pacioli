@@ -24,7 +24,7 @@ jobs:
             comando: instalador:win
             archivo: release/*.exe
           - nombre: Mac
-            sistema: macos-latest
+            sistema: macos-15-intel
             comando: instalador:mac
             archivo: release/*.dmg
     steps:
