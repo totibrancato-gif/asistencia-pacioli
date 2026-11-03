@@ -1,13 +1,15 @@
 import { profesoresDeMateria } from '../domain/asistencia'
 import { fechaLocal } from '../domain/fechas'
+import { CURSOS_DEL_INSTITUTO, MATERIAS_DEL_INSTITUTO, OTROS_MODULOS_ADMINISTRACION } from './cursosInstituto'
 import type { Alumno, DatosDemo, EstadoAsistencia, ListaAsistencia, Materia, Usuario } from './types'
 
 const CURSO_ID = 'curso-adm-2026'
 
+// Las únicas con profesor y listas de ejemplo.
 const MATERIAS: Materia[] = [
   { id: 'mat-contabilidad', nombre: 'Contabilidad', cursoId: CURSO_ID },
   { id: 'mat-marketing', nombre: 'Marketing', cursoId: CURSO_ID },
-  { id: 'mat-economia', nombre: 'Economía', cursoId: CURSO_ID },
+  { id: 'mat-economia', nombre: 'Conceptos Económicos', cursoId: CURSO_ID },
 ]
 
 // Día de la semana en que se dicta cada materia (0 = domingo).
@@ -46,8 +48,8 @@ function estadoDeEjemplo(clave: string, probabilidadFalta: number): EstadoAsiste
   return 'presente'
 }
 
-// Feriados de Argentina en fechas cercanas: la demo no muestra clases en esos días.
-const FERIADOS = ['2026-10-12', '2026-11-23', '2026-12-07', '2026-12-08', '2026-12-25']
+// Feriados de Uruguay en fechas cercanas: la demo no muestra clases en esos días.
+const FERIADOS = ['2026-10-12', '2026-11-02', '2026-12-25', '2027-01-01']
 const MAXIMO_AUSENTES_POR_LISTA = 2
 
 function crearListas(alumnos: Alumno[], usuarios: Usuario[], hoy: Date): ListaAsistencia[] {
@@ -105,8 +107,12 @@ export function crearDatosDeEjemplo(hoy = new Date()): DatosDemo {
 
   return {
     usuarios,
-    cursos: [{ id: CURSO_ID, nombre: 'Administración de Empresas 2026' }],
-    materias: MATERIAS,
+    cursos: [{ id: CURSO_ID, nombre: 'Administración de Empresas 2026' }, ...CURSOS_DEL_INSTITUTO],
+    materias: [
+      ...MATERIAS,
+      ...OTROS_MODULOS_ADMINISTRACION.map((nombre, i) => ({ id: `mat-administracion-${i + 1}`, nombre, cursoId: CURSO_ID })),
+      ...MATERIAS_DEL_INSTITUTO,
+    ],
     listas: crearListas(alumnos, usuarios, hoy),
   }
 }
@@ -114,7 +120,7 @@ export function crearDatosDeEjemplo(hoy = new Date()): DatosDemo {
 // Lo que muestra la pantalla de login.
 export const USUARIOS_DE_PRUEBA = [
   { rol: 'Administrador', detalle: 'Todo el instituto', usuario: 'admin', contrasena: 'admin123' },
-  { rol: 'Profesor', detalle: 'Contabilidad y Economía', usuario: 'profe1', contrasena: '1234' },
+  { rol: 'Profesor', detalle: 'Contabilidad y Conceptos Económicos', usuario: 'profe1', contrasena: '1234' },
   { rol: 'Profesor', detalle: 'Marketing', usuario: 'profe2', contrasena: '1234' },
   { rol: 'Alumno', detalle: 'Sofía Acosta', usuario: 'alumno1', contrasena: '1234' },
 ]

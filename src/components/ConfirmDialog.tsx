@@ -26,7 +26,7 @@ export function ConfirmDialog({ abierto, titulo, children, confirmar, onConfirma
         e.preventDefault()
         onCancelar()
       }}
-      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-xl bg-panel p-6 text-tinta shadow-[0_16px_48px_rgb(1_77_26/0.2)] backdrop:bg-tinta/50"
+      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-panel bg-panel p-6 text-tinta shadow-[0_16px_48px_rgb(0_0_0/0.25)] sm:p-8 backdrop:bg-tinta/50"
     >
       <h2 className="subtitulo">{titulo}</h2>
       <div className="mt-2 text-tinta-suave">{children}</div>

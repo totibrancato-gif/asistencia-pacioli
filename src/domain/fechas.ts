@@ -5,7 +5,7 @@ export function fechaLocal(fecha: Date): string {
   return `${fecha.getFullYear()}-${mes}-${dia}`
 }
 
-// new Date('AAAA-MM-DD') la leería como UTC y en Argentina mostraría el día anterior.
+// new Date('AAAA-MM-DD') la leería como UTC y en Uruguay mostraría el día anterior.
 export function fechaDesdeTexto(texto: string): Date {
   const [anio, mes, dia] = texto.split('-').map(Number)
   return new Date(anio, mes - 1, dia)
@@ -27,14 +27,14 @@ export function formatearFechaNumerica(texto: string): string {
   return `${dia}/${mes}/${anio}`
 }
 
-const FORMATO_LARGO = new Intl.DateTimeFormat('es-AR', {
+const FORMATO_LARGO = new Intl.DateTimeFormat('es-UY', {
   weekday: 'long',
   day: 'numeric',
   month: 'long',
   year: 'numeric',
 })
 
-const FORMATO_CORTO = new Intl.DateTimeFormat('es-AR', { weekday: 'short', day: 'numeric', month: 'short' })
+const FORMATO_CORTO = new Intl.DateTimeFormat('es-UY', { weekday: 'short', day: 'numeric', month: 'short' })
 
 // "lun 26 oct"
 export function formatearFechaCorta(texto: string): string {

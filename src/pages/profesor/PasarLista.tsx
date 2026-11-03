@@ -132,7 +132,7 @@ export function PasarLista() {
           <SelectorMateria
             id="materia"
             opciones={propias}
-            todas={datos.materias}
+            todas={propias}
             cursos={datos.cursos}
             valor={materiaId ?? ''}
             vacia={materiaId ? undefined : 'Elegí una'}
@@ -173,7 +173,7 @@ export function PasarLista() {
             <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
               {propias.map((m) => (
                 <button key={m.id} type="button" className="btn btn-secundario" onClick={() => cambiarMateria(m.id)}>
-                  {nombreDeMateria(m, datos.materias, datos.cursos)}
+                  {nombreDeMateria(m, propias, datos.cursos)}
                 </button>
               ))}
             </div>
@@ -184,7 +184,7 @@ export function PasarLista() {
           <Planilla
             key={`${materia.id}|${fecha}`}
             materia={materia}
-            materias={datos.materias}
+            materias={propias}
             cursos={datos.cursos}
             usuarios={datos.usuarios}
             profesor={profesor}

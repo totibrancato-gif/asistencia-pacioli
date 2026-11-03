@@ -44,8 +44,8 @@ export function Cursos() {
       {datos.cursos.map((curso) => {
         const materias = datos.materias.filter((m) => m.cursoId === curso.id)
         return (
-          <section key={curso.id} className="mt-10">
-            <div className="encabezado-pagina items-center">
+          <section key={curso.id} className="mt-8">
+            <div className="encabezado-pagina bloque-verde items-center">
               <div>
                 <h2 className="subtitulo">{curso.nombre}</h2>
                 <Link

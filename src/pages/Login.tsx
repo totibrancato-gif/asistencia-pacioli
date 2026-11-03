@@ -2,7 +2,6 @@ import { Check, CircleAlert, CircleCheck, LogIn } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { Navigate } from 'react-router-dom'
 import logoBlanco from '../assets/logo-blanco.png'
-import logoVerde from '../assets/logo-verde.png'
 import { INICIO_POR_ROL, useAuth } from '../auth/AuthContext'
 import { DemoBar } from '../components/DemoBar'
 import { USUARIOS_DE_PRUEBA } from '../data/seed'
@@ -31,22 +30,14 @@ export function Login() {
   }
 
   return (
-    <div className="grid min-h-dvh bg-panel lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-      <div className="hidden items-center justify-center bg-marca p-12 lg:flex">
-        <img src={logoBlanco} alt={ALT_LOGO} width={900} height={559} className="logo-entrada h-auto w-[min(84%,36rem)]" />
-      </div>
+    <div className="flex min-h-dvh flex-col bg-verde">
+      <div className="mx-auto grid w-full max-w-7xl flex-1 items-center gap-6 px-2 py-6 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12 lg:px-10 lg:py-6">
+        <div className="flex justify-center">
+          <img src={logoBlanco} alt={ALT_LOGO} width={900} height={559} className="logo-entrada h-auto w-60 sm:w-72 lg:w-[min(90%,32rem)]" />
+        </div>
 
-      <div className="flex min-w-0 flex-col px-4 pt-6 pb-6 sm:px-8 sm:pt-10 sm:pb-10 lg:px-12 lg:pb-0">
-        <main className="mx-auto flex w-full max-w-lg flex-1 flex-col justify-center">
-          <img
-            src={logoVerde}
-            alt={ALT_LOGO}
-            width={900}
-            height={559}
-            className="logo-entrada mx-auto mb-8 h-auto w-60 sm:mb-10 sm:w-72 lg:hidden"
-          />
-
-          <h1 className="titulo sm:text-3xl">Sistema de asistencia</h1>
+        <main className="mx-auto w-full max-w-xl min-w-0 rounded-3xl bg-panel px-4 py-6 shadow-[0_12px_32px_rgb(0_0_0/0.18)] sm:rounded-panel sm:p-10">
+          <h1 className="titulo">Sistema de asistencia</h1>
           <p className="mt-1 text-tinta-suave">Ingresá con tu usuario o elegí uno de prueba más abajo.</p>
 
           {aviso && (
@@ -127,7 +118,7 @@ export function Login() {
                       <span className="min-w-0">
                         <span className="flex items-center gap-1.5 font-semibold">
                           {prueba.rol}
-                          {elegido && <Check aria-hidden className="size-4 shrink-0 text-verde" />}
+                          {elegido && <Check aria-hidden className="size-4 shrink-0 text-verde-texto" />}
                         </span>
                         <span className="block text-sm leading-snug text-tinta-suave">{prueba.detalle}</span>
                       </span>
@@ -140,8 +131,10 @@ export function Login() {
             </ul>
           </section>
         </main>
+      </div>
 
-        <footer className="mx-auto mt-8 w-full max-w-lg lg:sticky lg:bottom-0 lg:border-t lg:border-linea lg:bg-panel lg:py-2">
+      <footer className="banda-naranja">
+        <div className="mx-auto max-w-7xl px-4 py-1.5 sm:px-6 lg:px-10">
           <DemoBar
             onReiniciada={() => {
               setError(null)
@@ -150,8 +143,8 @@ export function Login() {
               window.scrollTo(0, 0)
             }}
           />
-        </footer>
-      </div>
+        </div>
+      </footer>
     </div>
   )
 }

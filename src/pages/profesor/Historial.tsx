@@ -47,7 +47,7 @@ export function Historial() {
     )
   }
 
-  const nombre = materia && nombreDeMateria(materia, datos.materias, datos.cursos)
+  const nombre = materia && nombreDeMateria(materia, propias, datos.cursos)
   const enlaceLista = (fecha?: string) =>
     `/profesor/pasar-lista?materia=${materiaId}${fecha ? `&fecha=${fecha}` : ''}`
 
@@ -62,11 +62,11 @@ export function Historial() {
         </div>
       )}
 
-      <div className="mt-6 max-w-sm">
+      <div className="mt-6 max-w-xl">
         <SelectorMateria
           id="materia"
           opciones={propias}
-          todas={datos.materias}
+          todas={propias}
           cursos={datos.cursos}
           valor={materiaId ?? ''}
           vacia={materiaId ? undefined : 'Elegí una materia'}
@@ -96,7 +96,7 @@ export function Historial() {
             <ExportarCsv
               key={materia.id}
               materia={materia}
-              materias={datos.materias}
+              materias={propias}
               cursos={datos.cursos}
               cantidadListas={listas.length}
             />

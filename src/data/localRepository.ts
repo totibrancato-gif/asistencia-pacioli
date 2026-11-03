@@ -3,7 +3,7 @@ import type { Repository } from './repository'
 import { crearDatosDeEjemplo } from './seed'
 import type { DatosDemo, Usuario } from './types'
 
-const CLAVE_DATOS = 'asistencia-demo:datos:v4'
+const CLAVE_DATOS = 'asistencia-demo:datos:v5'
 const CLAVE_SESION = 'asistencia-demo:sesion:v1'
 
 // Si el navegador bloquea localStorage, la demo sigue andando hasta recargar la página.

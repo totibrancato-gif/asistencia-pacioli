@@ -9,7 +9,7 @@ export function DemoBar({ onReiniciada }: { onReiniciada?: () => void }) {
   const [confirmando, setConfirmando] = useState(false)
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm text-tinta-suave">
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm">
       <p>
         <span className="font-medium">Versión de demostración.</span>{' '}
         Los cambios se guardan solo en este dispositivo.

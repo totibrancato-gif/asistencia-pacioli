@@ -12,7 +12,7 @@ React, TypeScript, Vite y Tailwind, empaquetado para escritorio con Electron. Ap
 
 ## Users
 
-Administración del Instituto Luca Pacioli, profesores que pasan lista desde el celular o la PC, y alumnos que consultan su asistencia desde su casa.
+Administración del Instituto Luca Pacioli (Salto, Uruguay), profesores que pasan lista desde el celular o la PC, y alumnos que consultan su asistencia desde su casa.
 
 ## Product Purpose
 

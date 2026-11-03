@@ -11,7 +11,7 @@ function crearVentana() {
     minWidth: 360,
     minHeight: 500,
     title: 'Asistencia · Instituto Luca Pacioli',
-    backgroundColor: '#f6f8f6',
+    backgroundColor: '#ffffff',
     autoHideMenuBar: true,
     webPreferences: {
       contextIsolation: true,

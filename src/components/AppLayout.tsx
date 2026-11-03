@@ -47,11 +47,11 @@ function Marco() {
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="border-t-4 border-b border-t-marca border-b-linea bg-panel">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2.5 sm:px-6">
-          <div className="flex min-w-0 flex-1 items-center gap-2.5">
-            <img src={isotipoVerde} alt="" width={240} height={157} className="h-8 w-auto shrink-0" />
-            <p className="min-w-0 leading-tight font-extrabold">
+      <header className="bg-panel">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 sm:px-6">
+          <div className="flex min-w-0 flex-1 items-center gap-3">
+            <img src={isotipoVerde} alt="" width={240} height={157} className="h-10 w-auto shrink-0" />
+            <p className="min-w-0 font-titulo leading-tight font-extrabold text-verde">
               <span className="block sm:inline">Instituto</span> Luca Pacioli
             </p>
           </div>
@@ -63,9 +63,11 @@ function Marco() {
             Cerrar sesión
           </button>
         </div>
+      </header>
 
+      <div className="campo-verde flex flex-1 flex-col px-2 pt-2 pb-6 sm:px-6 sm:pb-10">
         {destinos.length > 0 && (
-          <nav aria-label="Principal" className="mx-auto flex max-w-5xl gap-1 px-2 sm:gap-2 sm:px-4">
+          <nav aria-label="Principal" className="mx-auto flex w-full max-w-6xl gap-1 py-1 sm:gap-2">
             {destinos.map(({ a, texto, icono: Icono }) => (
               <NavLink key={a} to={a} className="nav-enlace">
                 <Icono aria-hidden className="hidden size-4 shrink-0 sm:block" />
@@ -74,14 +76,14 @@ function Marco() {
             ))}
           </nav>
         )}
-      </header>
 
-      <main ref={principal} tabIndex={-1} className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 outline-none sm:px-6 sm:py-10">
-        <Outlet />
-      </main>
+        <main ref={principal} tabIndex={-1} className="panel-pagina mx-auto mt-3 w-full max-w-6xl flex-1 outline-none sm:mt-4">
+          <Outlet />
+        </main>
+      </div>
 
-      <footer className="border-t border-linea">
-        <div className="mx-auto max-w-5xl px-4 py-2 sm:px-6">
+      <footer className="banda-naranja">
+        <div className="mx-auto max-w-6xl px-4 py-1.5 sm:px-6">
           <DemoBar />
         </div>
       </footer>

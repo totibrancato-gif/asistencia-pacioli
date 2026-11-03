@@ -62,7 +62,7 @@ export function resumirFaltas(estados: EstadoAsistencia[]): ResumenFaltas {
 }
 
 export function formatearNumero(valor: number, decimales = 1): string {
-  return valor.toLocaleString('es-AR', { maximumFractionDigits: decimales, useGrouping: false })
+  return valor.toLocaleString('es-UY', { maximumFractionDigits: decimales, useGrouping: false })
 }
 
 export const SIN_CLASES = 'Sin clases registradas'
@@ -109,23 +109,20 @@ export function asistenciaDeAlumno(
   cursos: Curso[],
   listas: ListaAsistencia[],
 ): AsistenciaDeAlumno {
+  const delCurso = materiasDeAlumno(alumno, materias)
+  const anteriores = materias.filter((m) => !delCurso.includes(m) && clasesDeAlumno(alumno.id, m.id, listas).length > 0)
+  // El curso solo se aclara si el alumno ve dos materias con el mismo nombre.
+  const propias = [...delCurso, ...anteriores]
   const armar = (materia: Materia): MateriaDeAlumno => {
     const clases = clasesDeAlumno(alumno.id, materia.id, listas)
     return {
       id: materia.id,
-      nombre: nombreDeMateria(materia, materias, cursos),
+      nombre: nombreDeMateria(materia, propias, cursos),
       clases,
       resumen: resumirFaltas(clases.map((c) => c.estado)),
     }
   }
-  const delCurso = materiasDeAlumno(alumno, materias)
-  return {
-    actuales: delCurso.map(armar),
-    anteriores: materias
-      .filter((m) => !delCurso.includes(m))
-      .map(armar)
-      .filter((m) => m.clases.length > 0),
-  }
+  return { actuales: delCurso.map(armar), anteriores: anteriores.map(armar) }
 }
 
 export interface FilaLista {

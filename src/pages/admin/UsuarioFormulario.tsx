@@ -230,7 +230,7 @@ function Formulario({
             <ErrorCampo campo="materias" mensaje={errores.materias} />
             {grupos.map(({ curso, materias: delCurso }) => (
               <div key={curso.id} className="mt-2">
-                <p className="text-sm font-semibold text-tinta-suave">{curso.nombre}</p>
+                <p className="grupo-casillas">{curso.nombre}</p>
                 {delCurso.map((materia) => (
                   <label key={materia.id} className="casilla">
                     <input

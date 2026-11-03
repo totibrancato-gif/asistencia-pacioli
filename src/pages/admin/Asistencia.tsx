@@ -35,7 +35,7 @@ export function Asistencia() {
       <h1 className="titulo">Asistencia</h1>
       <p className="mt-1 text-tinta-suave">Las listas que pasaron los profesores, de la más reciente a la más antigua.</p>
 
-      <div className="mt-6 max-w-sm">
+      <div className="mt-6 max-w-xl">
         <SelectorMateria
           id="filtro-materia"
           opciones={datos.materias}
