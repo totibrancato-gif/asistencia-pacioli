@@ -4,6 +4,7 @@ import { RequireRol } from './auth/RequireRol'
 import { AppLayout } from './components/AppLayout'
 import { Asistencia } from './pages/admin/Asistencia'
 import { AsistenciaDetalle } from './pages/admin/AsistenciaDetalle'
+import { Cuotas } from './pages/admin/Cuotas'
 import { CursoFormulario } from './pages/admin/CursoFormulario'
 import { Cursos } from './pages/admin/Cursos'
 import { MateriaFormulario } from './pages/admin/MateriaFormulario'
@@ -32,6 +33,7 @@ const router = createHashRouter(
           <Route path="/admin/cursos/:cursoId/materias/nueva" element={<MateriaFormulario />} />
           <Route path="/admin/cursos/materias/:id" element={<MateriaFormulario />} />
           <Route path="/admin/asistencia" element={<Asistencia />} />
+          <Route path="/admin/cuotas" element={<Cuotas />} />
           <Route path="/admin/asistencia/:materiaId/:fecha" element={<AsistenciaDetalle />} />
         </Route>
       </Route>

@@ -41,6 +41,13 @@ export function formatearFechaCorta(texto: string): string {
   return FORMATO_CORTO.format(fechaDesdeTexto(texto)).replace(/[.,]/g, '').replace(/\s+de\s+/g, ' ')
 }
 
+const FORMATO_MES = new Intl.DateTimeFormat('es-UY', { month: 'long', year: 'numeric' })
+
+// "noviembre de 2026", a partir de AAAA-MM
+export function formatearPeriodo(periodo: string): string {
+  return FORMATO_MES.format(fechaDesdeTexto(`${periodo}-01`))
+}
+
 // "Lunes 26 de octubre de 2026"
 export function formatearFecha(texto: string): string {
   const fecha = FORMATO_LARGO.format(fechaDesdeTexto(texto)).replace(',', '')

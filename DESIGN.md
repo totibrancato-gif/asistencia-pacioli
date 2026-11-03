@@ -100,3 +100,7 @@ Todas autohospedadas con Fontsource, solo subconjunto latino y solo estos pesos.
 - Sin etiquetas sobre títulos, tarjetas iguales como estructura, bordes laterales de color, texto degradado ni recursos externos.
 - Movimiento: solo la entrada del logo en el login, anulada con `prefers-reduced-motion`.
 - Contenedor interno de hasta 1152 px (`max-w-6xl`). Probar en 375, 768 y 1440 px, sin scroll horizontal de página.
+
+## Cuotas
+
+En `/admin/cuotas` cada alumno lleva `.opciones-estado .opciones-cuota` (Pagó y Debe), y el cambio se guarda solo. El alumno ve una etiqueta `.estado`: Al día o Debe, con los meses adeudados. No se muestran montos.

@@ -1,9 +1,10 @@
 import { alumnosDeMateria } from '../domain/asistencia'
+import { periodoDe } from '../domain/cuotas'
 import type { Repository } from './repository'
 import { crearDatosDeEjemplo } from './seed'
 import type { DatosDemo, Usuario } from './types'
 
-const CLAVE_DATOS = 'asistencia-demo:datos:v5'
+const CLAVE_DATOS = 'asistencia-demo:datos:v6'
 const CLAVE_SESION = 'asistencia-demo:sesion:v1'
 
 // Si el navegador bloquea localStorage, la demo sigue andando hasta recargar la página.
@@ -94,7 +95,12 @@ export const localRepository: Repository = {
       (u) => u.usuario.toLowerCase() === usuario.toLowerCase() && u.id !== datos.id,
     )
     if (repetido) throw new Error(`Ya existe un usuario llamado "${usuario}". Elegí otro nombre de usuario.`)
+    const anterior = todo.usuarios.find((u) => u.id === datos.id)
     const guardado = { ...datos, usuario, id: datos.id ?? nuevoId(datos.rol) } as Usuario
+    if (guardado.rol === 'alumno') {
+      // Un alumno nuevo paga desde este mes; editarlo no le cambia ese mes.
+      guardado.cuotasDesde = anterior?.rol === 'alumno' ? anterior.cuotasDesde : periodoDe(new Date())
+    }
     guardar({ ...todo, usuarios: reemplazarOAgregar(todo.usuarios, guardado) })
     return guardado
   },
@@ -106,12 +112,13 @@ export const localRepository: Repository = {
     guardar({
       ...todo,
       usuarios: todo.usuarios.filter((u) => u.id !== id),
-      // Al eliminar un alumno también se borra su asistencia.
+      // Al eliminar un alumno también se borran su asistencia y sus cuotas.
       listas: todo.listas.map((lista) => {
         const registros = { ...lista.registros }
         delete registros[id]
         return { ...lista, registros }
       }),
+      cuotasPagas: todo.cuotasPagas.filter((c) => c.alumnoId !== id),
     })
   },
 
@@ -157,6 +164,16 @@ export const localRepository: Repository = {
     const todo = cargar()
     const otras = todo.listas.filter((l) => !(l.materiaId === lista.materiaId && l.fecha === lista.fecha))
     guardar({ ...todo, listas: [...otras, lista] })
+  },
+
+  async listarCuotasPagas() {
+    return cargar().cuotasPagas
+  },
+
+  async marcarCuota(alumnoId, periodo, pagada) {
+    const todo = cargar()
+    const otras = todo.cuotasPagas.filter((c) => !(c.alumnoId === alumnoId && c.periodo === periodo))
+    guardar({ ...todo, cuotasPagas: pagada ? [...otras, { alumnoId, periodo }] : otras })
   },
 
   async reiniciar() {

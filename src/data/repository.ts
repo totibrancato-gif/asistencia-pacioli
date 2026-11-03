@@ -1,5 +1,6 @@
 import type {
   Alumno,
+  CuotaPaga,
   Curso,
   ListaAsistencia,
   Materia,
@@ -28,6 +29,9 @@ export interface Repository {
   listarListas(materiaId?: string): Promise<ListaAsistencia[]>
   obtenerLista(materiaId: string, fecha: string): Promise<ListaAsistencia | null>
   guardarLista(lista: ListaAsistencia): Promise<void>
+
+  listarCuotasPagas(): Promise<CuotaPaga[]>
+  marcarCuota(alumnoId: string, periodo: string, pagada: boolean): Promise<void>
 
   reiniciar(): Promise<void>
 }

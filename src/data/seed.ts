@@ -1,7 +1,8 @@
 import { profesoresDeMateria } from '../domain/asistencia'
 import { fechaLocal } from '../domain/fechas'
 import { CURSOS_DEL_INSTITUTO, MATERIAS_DEL_INSTITUTO, OTROS_MODULOS_ADMINISTRACION } from './cursosInstituto'
-import type { Alumno, DatosDemo, EstadoAsistencia, ListaAsistencia, Materia, Usuario } from './types'
+import { periodoDe, periodosEntre } from '../domain/cuotas'
+import type { Alumno, CuotaPaga, DatosDemo, EstadoAsistencia, ListaAsistencia, Materia, Usuario } from './types'
 
 const CURSO_ID = 'curso-adm-2026'
 
@@ -74,6 +75,17 @@ function crearListas(alumnos: Alumno[], usuarios: Usuario[], hoy: Date): ListaAs
   return listas
 }
 
+const INICIO_DE_CUOTAS = '2026-03'
+// Cuántas cuotas recientes debe cada alumno, por posición en ALUMNOS. Los demás están al día.
+const CUOTAS_DEBIDAS: Record<number, number> = { 0: 1, 4: 2, 7: 1 }
+
+function crearCuotasPagas(alumnos: Alumno[], hoy: Date): CuotaPaga[] {
+  const periodos = periodosEntre(INICIO_DE_CUOTAS, periodoDe(hoy))
+  return alumnos.flatMap((alumno, i) =>
+    periodos.slice(0, periodos.length - (CUOTAS_DEBIDAS[i] ?? 0)).map((periodo) => ({ alumnoId: alumno.id, periodo })),
+  )
+}
+
 export function crearDatosDeEjemplo(hoy = new Date()): DatosDemo {
   const alumnos: Alumno[] = ALUMNOS.map(([nombre], i) => ({
     id: `alumno-${i + 1}`,
@@ -82,6 +94,7 @@ export function crearDatosDeEjemplo(hoy = new Date()): DatosDemo {
     contrasena: '1234',
     rol: 'alumno',
     cursoId: CURSO_ID,
+    cuotasDesde: INICIO_DE_CUOTAS,
   }))
 
   const usuarios: Usuario[] = [
@@ -114,6 +127,7 @@ export function crearDatosDeEjemplo(hoy = new Date()): DatosDemo {
       ...MATERIAS_DEL_INSTITUTO,
     ],
     listas: crearListas(alumnos, usuarios, hoy),
+    cuotasPagas: crearCuotasPagas(alumnos, hoy),
   }
 }
 

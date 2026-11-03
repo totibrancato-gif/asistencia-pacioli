@@ -1,4 +1,4 @@
-import { BookOpen, ClipboardCheck, ClipboardList, History, LogOut, Users, type LucideIcon } from 'lucide-react'
+import { BookOpen, ClipboardCheck, ClipboardList, History, LogOut, Users, Wallet, type LucideIcon } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import isotipoVerde from '../assets/isotipo-verde.png'
@@ -14,6 +14,7 @@ const NAVEGACION: Record<Rol, { a: string; texto: string; icono: LucideIcon }[]>
     { a: '/admin/usuarios', texto: 'Usuarios', icono: Users },
     { a: '/admin/cursos', texto: 'Cursos y materias', icono: BookOpen },
     { a: '/admin/asistencia', texto: 'Asistencia', icono: ClipboardList },
+    { a: '/admin/cuotas', texto: 'Cuotas', icono: Wallet },
   ],
   profesor: [
     { a: '/profesor/pasar-lista', texto: 'Pasar lista', icono: ClipboardCheck },

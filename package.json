@@ -1,7 +1,7 @@
 {
   "name": "asistencia-pacioli",
   "private": true,
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Demo del sistema de asistencia del Instituto Luca Pacioli",
   "author": "Instituto Luca Pacioli",
   "type": "module",
