@@ -5,7 +5,7 @@ import { repo } from '../../data'
 import type { Alumno } from '../../data/types'
 import { cuotasAdeudadas, estaPaga, periodoDe, periodosEntre } from '../../domain/cuotas'
 import { formatearPeriodo } from '../../domain/fechas'
-import { plural } from '../../domain/textos'
+import { normalizar, plural } from '../../domain/textos'
 import { useDatos } from '../../hooks/useDatos'
 
 async function cargar() {
@@ -20,6 +20,7 @@ async function cargar() {
 export function Cuotas() {
   const { datos, error, recargar } = useDatos(cargar)
   const actual = periodoDe(new Date())
+  const [busqueda, setBusqueda] = useState('')
   const [filtroCurso, setFiltroCurso] = useState('')
   const [periodo, setPeriodo] = useState(actual)
   const [soloDeben, setSoloDeben] = useState(false)
@@ -41,7 +42,12 @@ export function Cuotas() {
   const corresponde = (a: Alumno) => a.cuotasDesde <= periodo
   const conCuota = delCurso.filter(corresponde)
   const pagaron = conCuota.filter((a) => estaPaga(a.id, periodo, cuotasPagas)).length
-  const visibles = soloDeben ? delCurso.filter((a) => corresponde(a) && !estaPaga(a.id, periodo, cuotasPagas)) : delCurso
+  const buscado = normalizar(busqueda)
+  const visibles = delCurso.filter(
+    (a) =>
+      (!soloDeben || (corresponde(a) && !estaPaga(a.id, periodo, cuotasPagas))) &&
+      (normalizar(a.nombre).includes(buscado) || normalizar(a.usuario).includes(buscado)),
+  )
   const mes = formatearPeriodo(periodo)
 
   async function marcar(alumnoId: string, pagada: boolean) {
@@ -60,6 +66,20 @@ export function Cuotas() {
       <p className="mt-1 text-tinta-suave">Marcá si cada alumno pagó. Cada cambio se guarda solo y el alumno lo ve en su pantalla.</p>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_14rem_12rem]">
+        <div className="sm:col-span-2 lg:col-span-3">
+          <label htmlFor="busqueda" className="etiqueta">
+            Buscar alumno por nombre o usuario
+          </label>
+          <input
+            id="busqueda"
+            type="search"
+            className="campo"
+            value={busqueda}
+            onChange={(e) => setBusqueda(e.target.value)}
+            autoComplete="off"
+            spellCheck={false}
+          />
+        </div>
         <div className="sm:col-span-2 lg:col-span-1">
           <label htmlFor="filtro-curso" className="etiqueta">
             Curso
@@ -113,9 +133,11 @@ export function Cuotas() {
 
       {visibles.length === 0 ? (
         <Vacio>
-          {soloDeben
-            ? `Nadie debe ${mes} con estos filtros.`
-            : 'No hay alumnos en este curso. Se agregan desde Usuarios.'}
+          {buscado
+            ? 'Ningún alumno coincide con la búsqueda y estos filtros.'
+            : soloDeben
+              ? `Nadie debe ${mes} con estos filtros.`
+              : 'No hay alumnos en este curso. Se agregan desde Usuarios.'}
         </Vacio>
       ) : (
         <ul className="lista">
