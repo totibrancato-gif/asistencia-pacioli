@@ -104,3 +104,9 @@ Todas autohospedadas con Fontsource, solo subconjunto latino y solo estos pesos.
 ## Cuotas
 
 En `/admin/cuotas` cada alumno lleva `.opciones-estado .opciones-cuota` (Pagó y Debe), y el cambio se guarda solo. El alumno ve una etiqueta `.estado`: Al día o Debe, con los meses adeudados. No se muestran montos.
+
+En enero y febrero no hay cuota: la pantalla abre en diciembre del año anterior.
+
+## Faltas por alumno
+
+`/admin/asistencia` tiene dos vistas, "Por clase" y "Por alumno" (`VistasAsistencia`, clase `.vistas`). Quien supera `LIMITE_FALTAS` (`src/domain/asistencia.ts`) lleva `EtiquetaMuchasFaltas`: `.estado-ausente` con ícono `TriangleAlert` y las palabras "Muchas faltas". El porcentaje sigue en `tinta`. `AvisoFaltas` resume cuántos son. Solo lo ve administración.

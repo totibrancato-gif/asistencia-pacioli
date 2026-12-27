@@ -1,11 +1,12 @@
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { Cargando, MensajeError, Vacio } from '../../components/Estados'
+import { AvisoFaltas, VistasAsistencia } from '../../components/Faltas'
 import { Totales } from '../../components/EstadoAsistencia'
 import { ExportarCsv } from '../../components/ExportarCsv'
 import { SelectorMateria } from '../../components/SelectorMateria'
 import { Celda, Fila, TablaApilable } from '../../components/TablaApilable'
 import { repo } from '../../data'
-import { nombreDeMateria, totalesDeLista } from '../../domain/asistencia'
+import { nombreDeMateria, resumenPorAlumno, superaLimiteDeFaltas, totalesDeLista } from '../../domain/asistencia'
 import { formatearFecha } from '../../domain/fechas'
 import { useDatos } from '../../hooks/useDatos'
 
@@ -30,10 +31,14 @@ export function Asistencia() {
   const materiaElegida = datos.materias.find((m) => m.id === pedida)
   const visibles = materiaElegida ? datos.listas.filter((l) => l.materiaId === materiaElegida.id) : datos.listas
 
+  const conMuchasFaltas = resumenPorAlumno(datos.usuarios, datos.listas).filter((r) => superaLimiteDeFaltas(r.resumen)).length
+
   return (
     <>
       <h1 className="titulo">Asistencia</h1>
       <p className="mt-1 text-tinta-suave">Las listas que pasaron los profesores, de la más reciente a la más antigua.</p>
+      <VistasAsistencia />
+      <AvisoFaltas cantidad={conMuchasFaltas} enlace />
 
       <div className="mt-6 max-w-xl">
         <SelectorMateria

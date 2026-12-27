@@ -125,6 +125,34 @@ export function asistenciaDeAlumno(
   return { actuales: delCurso.map(armar), anteriores: anteriores.map(armar) }
 }
 
+// A partir de qué porcentaje de faltas se avisa. Cambiarlo acá alcanza para todas las pantallas.
+export const LIMITE_FALTAS = 25
+
+export function superaLimiteDeFaltas(resumen: ResumenFaltas): boolean {
+  return resumen.porcentaje !== null && resumen.porcentaje > LIMITE_FALTAS
+}
+
+export interface ResumenDeAlumno {
+  alumno: Alumno
+  resumen: ResumenFaltas
+}
+
+// Todas las clases de cada alumno, en todas sus materias. Primero quienes más faltan;
+// al final, quienes no tienen clases.
+export function resumenPorAlumno(usuarios: Usuario[], listas: ListaAsistencia[]): ResumenDeAlumno[] {
+  return usuarios
+    .filter((u): u is Alumno => u.rol === 'alumno')
+    .map((alumno) => ({
+      alumno,
+      resumen: resumirFaltas(listas.flatMap((l) => l.registros[alumno.id] ?? [])),
+    }))
+    .sort(
+      (a, b) =>
+        (b.resumen.porcentaje ?? -1) - (a.resumen.porcentaje ?? -1) ||
+        a.alumno.nombre.localeCompare(b.alumno.nombre, 'es'),
+    )
+}
+
 export interface FilaLista {
   alumno: Alumno
   estado: EstadoAsistencia | null // null: sin dato, por ejemplo si se sumó después.

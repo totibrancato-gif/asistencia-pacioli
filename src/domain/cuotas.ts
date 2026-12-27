@@ -23,6 +23,18 @@ export function periodosEntre(desde: string, hasta: string): string[] {
   return periodos
 }
 
+// El último mes que lleva cuota: en enero y febrero es diciembre del año anterior.
+export function ultimoPeriodoConCuota(periodo: string): string {
+  const [anio, mes] = periodo.split('-').map(Number)
+  return MESES_SIN_CUOTA.includes(mes) ? `${anio - 1}-12` : periodo
+}
+
+// El primer mes que paga quien se sumó en ese período: si se sumó en enero o febrero, marzo.
+export function primerPeriodoConCuota(periodo: string): string {
+  const [anio, mes] = periodo.split('-').map(Number)
+  return MESES_SIN_CUOTA.includes(mes) ? `${anio}-03` : periodo
+}
+
 export function estaPaga(alumnoId: string, periodo: string, pagas: CuotaPaga[]): boolean {
   return pagas.some((p) => p.alumnoId === alumnoId && p.periodo === periodo)
 }

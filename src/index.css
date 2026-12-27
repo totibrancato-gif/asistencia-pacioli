@@ -576,6 +576,19 @@
     outline-color: #fff;
   }
 
+  .vistas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .vistas .btn[aria-current="page"] {
+    border-color: var(--color-verde-texto);
+    background: var(--color-verde-tenue);
+    color: var(--color-verde-profundo);
+  }
+
   .encabezado-pagina {
     display: flex;
     flex-wrap: wrap;

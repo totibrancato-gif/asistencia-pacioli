@@ -3,7 +3,14 @@ import { useState } from 'react'
 import { Cargando, MensajeError, Vacio } from '../../components/Estados'
 import { repo } from '../../data'
 import type { Alumno } from '../../data/types'
-import { cuotasAdeudadas, estaPaga, periodoDe, periodosEntre } from '../../domain/cuotas'
+import {
+  cuotasAdeudadas,
+  estaPaga,
+  periodoDe,
+  periodosEntre,
+  primerPeriodoConCuota,
+  ultimoPeriodoConCuota,
+} from '../../domain/cuotas'
 import { formatearPeriodo } from '../../domain/fechas'
 import { normalizar, plural } from '../../domain/textos'
 import { useDatos } from '../../hooks/useDatos'
@@ -19,7 +26,8 @@ async function cargar() {
 
 export function Cuotas() {
   const { datos, error, recargar } = useDatos(cargar)
-  const actual = periodoDe(new Date())
+  // En enero y febrero no hay cuota: la pantalla abre en diciembre.
+  const actual = ultimoPeriodoConCuota(periodoDe(new Date()))
   const [busqueda, setBusqueda] = useState('')
   const [filtroCurso, setFiltroCurso] = useState('')
   const [periodo, setPeriodo] = useState(actual)
@@ -171,7 +179,7 @@ export function Cuotas() {
                   </div>
                 ) : (
                   <p className="self-center text-sm text-tinta-suave">
-                    No corresponde: paga desde {formatearPeriodo(alumno.cuotasDesde)}
+                    No corresponde: paga desde {formatearPeriodo(primerPeriodoConCuota(alumno.cuotasDesde))}
                   </p>
                 )}
               </li>
