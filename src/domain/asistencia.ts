@@ -126,7 +126,7 @@ export function asistenciaDeAlumno(
 }
 
 // A partir de qué porcentaje de faltas se avisa. Cambiarlo acá alcanza para todas las pantallas.
-export const LIMITE_FALTAS = 25
+export const LIMITE_FALTAS = 30
 
 export function superaLimiteDeFaltas(resumen: ResumenFaltas): boolean {
   return resumen.porcentaje !== null && resumen.porcentaje > LIMITE_FALTAS
